@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareBook - Logout</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(
+135deg,
+#00BFA6,
+#008CBA,
+#5E60CE
+);
+
+}
+
+/* Logout Box */
+
+.logout-box{
+
+background:white;
+
+padding:50px;
+
+width:90%;
+max-width:550px;
+
+border-radius:25px;
+
+text-align:center;
+
+box-shadow:0 15px 35px rgba(0,0,0,0.2);
+
+animation:fadeIn 1s ease;
+
+}
+
+.logout-icon{
+
+font-size:70px;
+
+margin-bottom:15px;
+
+}
+
+.logout-box h1{
+
+color:#008CBA;
+
+margin-bottom:15px;
+
+}
+
+.logout-box p{
+
+color:#555;
+
+font-size:17px;
+
+margin-bottom:20px;
+
+}
+
+.countdown{
+
+font-size:22px;
+
+font-weight:bold;
+
+color:#00BFA6;
+
+margin-bottom:25px;
+
+}
+
+.btn{
+
+display:inline-block;
+
+padding:12px 30px;
+
+background:linear-gradient(
+45deg,
+#008CBA,
+#5E60CE
+);
+
+color:white;
+
+text-decoration:none;
+
+border-radius:30px;
+
+font-weight:600;
+
+transition:0.3s;
+
+}
+
+.btn:hover{
+
+transform:scale(1.05);
+
+}
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+transform:translateY(30px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="logout-box">
+
+<div class="logout-icon">
+👋
+</div>
+
+<h1>Logged Out Successfully</h1>
+
+<p>
+Thank you for using CareBook Hospital Appointment Booking System.
+</p>
+
+<p>
+You will be redirected to the Home Page in
+</p>
+
+<div class="countdown" id="timer">
+5
+</div>
+
+<a href="index.html" class="btn">
+Go to Home Now
+</a>
+
+</div>
+
+<script>
+
+let seconds = 5;
+
+let timer =
+document.getElementById("timer");
+
+let countdown =
+setInterval(function(){
+
+seconds--;
+
+timer.innerHTML = seconds;
+
+if(seconds <= 0){
+
+clearInterval(countdown);
+
+window.location.href = "index.html";
+
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>

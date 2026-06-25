@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareBook - My Appointments</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#f4fffd,#e8f8ff,#f7fffb);
+}
+
+/* Navbar */
+
+nav{
+background:linear-gradient(90deg,#00BFA6,#008CBA);
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+.logo{
+font-size:30px;
+font-weight:bold;
+color:white;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+}
+
+nav ul li{
+margin-left:20px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:500;
+}
+
+nav ul li a:hover{
+color:#FFD166;
+}
+
+/* Header */
+
+.header{
+text-align:center;
+padding:50px 20px;
+background:linear-gradient(135deg,#00BFA6,#008CBA,#5E60CE);
+color:white;
+}
+
+.header h1{
+font-size:42px;
+margin-bottom:10px;
+}
+
+/* Search */
+
+.search-box{
+width:90%;
+max-width:500px;
+margin:30px auto;
+}
+
+.search-box input{
+width:100%;
+padding:14px;
+border:none;
+border-radius:30px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+font-size:15px;
+}
+
+/* Table Section */
+
+.table-container{
+width:95%;
+margin:auto;
+overflow-x:auto;
+background:white;
+padding:20px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.12);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#008CBA;
+color:white;
+padding:15px;
+}
+
+td{
+padding:15px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+background:#f5f9ff;
+}
+
+/* Status */
+
+.confirmed{
+background:#00BFA6;
+color:white;
+padding:6px 12px;
+border-radius:20px;
+}
+
+.pending{
+background:#FFB703;
+color:white;
+padding:6px 12px;
+border-radius:20px;
+}
+
+.cancelled{
+background:#E63946;
+color:white;
+padding:6px 12px;
+border-radius:20px;
+}
+
+/* Buttons */
+
+.btn{
+padding:8px 14px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+color:white;
+font-weight:500;
+margin:2px;
+}
+
+.edit{
+background:#008CBA;
+}
+
+.cancel{
+background:#E63946;
+}
+
+.btn:hover{
+opacity:0.9;
+}
+
+/* Footer */
+
+footer{
+margin-top:40px;
+background:linear-gradient(90deg,#008CBA,#00BFA6);
+color:white;
+text-align:center;
+padding:20px;
+}
+
+@media(max-width:768px){
+
+nav{
+flex-direction:column;
+}
+
+nav ul{
+margin-top:10px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.header h1{
+font-size:30px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">CareBook</div>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="doctors.html">Doctors</a></li>
+<li><a href="book-appointment.html">Appointment</a></li>
+<li><a href="appointments.html">Appointments</a></li>
+<li><a href="logout.html">Logout</a></li>
+</ul>
+
+</nav>
+
+<section class="header">
+
+<h1>My Appointments</h1>
+
+<p>Manage and track your booked appointments</p>
+
+</section>
+
+<!-- Search -->
+
+<div class="search-box">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search doctor, department or status..."
+onkeyup="searchAppointments()">
+
+</div>
+
+<!-- Table -->
+
+<div class="table-container">
+
+<table id="appointmentTable">
+
+<tr>
+<th>ID</th>
+<th>Doctor</th>
+<th>Department</th>
+<th>Date</th>
+<th>Time</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+
+<tr>
+<td>AP101</td>
+<td>Dr. Rajesh Kumar</td>
+<td>Cardiology</td>
+<td>20-07-2026</td>
+<td>10:00 AM</td>
+<td><span class="confirmed">Confirmed</span></td>
+<td>
+<button class="btn edit" onclick="editAppointment()">Edit</button>
+<button class="btn cancel" onclick="cancelAppointment(this)">Cancel</button>
+</td>
+</tr>
+
+<tr>
+<td>AP102</td>
+<td>Dr. Priya Sharma</td>
+<td>Dermatology</td>
+<td>22-07-2026</td>
+<td>02:30 PM</td>
+<td><span class="pending">Pending</span></td>
+<td>
+<button class="btn edit" onclick="editAppointment()">Edit</button>
+<button class="btn cancel" onclick="cancelAppointment(this)">Cancel</button>
+</td>
+</tr>
+
+<tr>
+<td>AP103</td>
+<td>Dr. Arun Nair</td>
+<td>Neurology</td>
+<td>25-07-2026</td>
+<td>11:00 AM</td>
+<td><span class="confirmed">Confirmed</span></td>
+<td>
+<button class="btn edit" onclick="editAppointment()">Edit</button>
+<button class="btn cancel" onclick="cancelAppointment(this)">Cancel</button>
+</td>
+</tr>
+
+<tr>
+<td>AP104</td>
+<td>Dr. Vivek Menon</td>
+<td>Orthopedics</td>
+<td>28-07-2026</td>
+<td>04:00 PM</td>
+<td><span class="cancelled">Cancelled</span></td>
+<td>
+<button class="btn edit" onclick="editAppointment()">Edit</button>
+<button class="btn cancel" onclick="cancelAppointment(this)">Cancel</button>
+</td>
+</tr>
+
+</table>
+
+</div>
+
+<footer>
+
+<p>
+© 2026 CareBook Hospital Appointment Booking System
+</p>
+
+</footer>
+
+<script>
+
+/* Search Function */
+
+function searchAppointments(){
+
+let input =
+document.getElementById("searchInput")
+.value.toLowerCase();
+
+let table =
+document.getElementById("appointmentTable");
+
+let rows =
+table.getElementsByTagName("tr");
+
+for(let i=1;i<rows.length;i++){
+
+let text =
+rows[i].innerText.toLowerCase();
+
+if(text.includes(input)){
+rows[i].style.display="";
+}
+else{
+rows[i].style.display="none";
+}
+
+}
+
+}
+
+/* Edit Appointment */
+
+function editAppointment(){
+
+alert(
+"Edit Appointment Feature Coming Soon!"
+);
+
+}
+
+/* Cancel Appointment */
+
+function cancelAppointment(button){
+
+if(confirm("Are you sure you want to cancel this appointment?")){
+
+let row = button.parentElement.parentElement;
+
+row.cells[5].innerHTML =
+'<span class="cancelled">Cancelled</span>';
+
+alert("Appointment Cancelled Successfully!");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareBook - Doctors</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f4f9ff;
+}
+
+/* Navbar */
+
+nav{
+background:white;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#0d6efd;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+}
+
+nav ul li{
+margin-left:20px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+nav ul li a:hover{
+color:#0d6efd;
+}
+
+/* Header */
+
+.header{
+text-align:center;
+padding:50px 20px;
+background:linear-gradient(135deg,#0d6efd,#64b5ff);
+color:white;
+}
+
+.header h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+/* Search Section */
+
+.search-section{
+width:90%;
+margin:30px auto;
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.search-section input,
+.search-section select{
+
+padding:12px;
+width:280px;
+border:1px solid #ccc;
+border-radius:10px;
+outline:none;
+
+}
+
+/* Doctors Grid */
+
+.doctors-container{
+
+width:90%;
+margin:auto;
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:25px;
+
+padding-bottom:40px;
+
+}
+
+.card{
+
+background:white;
+border-radius:20px;
+overflow:hidden;
+
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+
+transition:0.4s;
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+}
+
+.card img{
+
+width:100%;
+height:250px;
+object-fit:cover;
+
+}
+
+.card-content{
+
+padding:20px;
+
+}
+
+.card-content h3{
+
+color:#0d6efd;
+margin-bottom:10px;
+
+}
+
+.card-content p{
+
+margin-bottom:8px;
+color:#555;
+
+}
+
+.rating{
+
+color:orange;
+font-size:18px;
+
+}
+
+.buttons{
+
+margin-top:15px;
+
+display:flex;
+justify-content:space-between;
+
+}
+
+.btn{
+
+text-decoration:none;
+padding:10px 18px;
+border-radius:25px;
+color:white;
+
+}
+
+.profile{
+
+background:#00b894;
+
+}
+
+.book{
+
+background:#0d6efd;
+
+}
+
+.profile:hover{
+
+background:#019875;
+
+}
+
+.book:hover{
+
+background:#0056d2;
+
+}
+
+/* Footer */
+
+footer{
+
+background:#1c1c1c;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+
+}
+
+@media(max-width:768px){
+
+nav{
+flex-direction:column;
+}
+
+nav ul{
+margin-top:10px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+
+<div class="logo">CareBook</div>
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+<li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="doctors.html">Doctors</a></li>
+<li><a href="book-appointment.html">Appointment</a></li>
+<li><a href="appointments.html">My Appointments</a></li>
+<li><a href="logout.html">Logout</a></li>
+
+</ul>
+
+</nav>
+
+<section class="header">
+
+<h1>Our Specialist Doctors</h1>
+
+<p>
+Find experienced doctors and book appointments easily.
+</p>
+
+</section>
+
+<!-- Search -->
+
+<div class="search-section">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search by specialization..."
+onkeyup="searchDoctors()">
+
+<select id="departmentFilter" onchange="filterDoctors()">
+
+<option value="all">All Departments</option>
+<option value="Cardiology">Cardiology</option>
+<option value="Neurology">Neurology</option>
+<option value="Dermatology">Dermatology</option>
+<option value="Orthopedics">Orthopedics</option>
+
+</select>
+
+</div>
+
+<!-- Doctors -->
+
+<div class="doctors-container" id="doctorList">
+
+<!-- Doctor 1 -->
+
+<div class="card" data-department="Cardiology">
+
+<img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d">
+
+<div class="card-content">
+
+<h3>Dr. Rajesh Kumar</h3>
+
+<p><b>Department:</b> Cardiology</p>
+
+<p><b>Experience:</b> 12 Years</p>
+
+<p class="rating">★★★★★</p>
+
+<div class="buttons">
+
+<a href="doctor-details.html" class="btn profile">
+Profile
+</a>
+
+<a href="book-appointment.html" class="btn book">
+Book
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Doctor 2 -->
+
+<div class="card" data-department="Dermatology">
+
+<img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2">
+
+<div class="card-content">
+
+<h3>Dr. Priya Sharma</h3>
+
+<p><b>Department:</b> Dermatology</p>
+
+<p><b>Experience:</b> 9 Years</p>
+
+<p class="rating">★★★★☆</p>
+
+<div class="buttons">
+
+<a href="doctor-details.html" class="btn profile">
+Profile
+</a>
+
+<a href="book-appointment.html" class="btn book">
+Book
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Doctor 3 -->
+
+<div class="card" data-department="Neurology">
+
+<img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f">
+
+<div class="card-content">
+
+<h3>Dr. Arun Nair</h3>
+
+<p><b>Department:</b> Neurology</p>
+
+<p><b>Experience:</b> 15 Years</p>
+
+<p class="rating">★★★★★</p>
+
+<div class="buttons">
+
+<a href="doctor-details.html" class="btn profile">
+Profile
+</a>
+
+<a href="book-appointment.html" class="btn book">
+Book
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Doctor 4 -->
+
+<div class="card" data-department="Orthopedics">
+
+<img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d">
+
+<div class="card-content">
+
+<h3>Dr. Vivek Menon</h3>
+
+<p><b>Department:</b> Orthopedics</p>
+
+<p><b>Experience:</b> 11 Years</p>
+
+<p class="rating">★★★★☆</p>
+
+<div class="buttons">
+
+<a href="doctor-details.html" class="btn profile">
+Profile
+</a>
+
+<a href="book-appointment.html" class="btn book">
+Book
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>
+© 2026 CareBook Hospital Appointment Booking System
+</p>
+
+</footer>
+
+<script>
+
+/* Search Function */
+
+function searchDoctors(){
+
+let input =
+document.getElementById("searchInput")
+.value.toLowerCase();
+
+let cards =
+document.querySelectorAll(".card");
+
+cards.forEach(function(card){
+
+let text =
+card.innerText.toLowerCase();
+
+if(text.includes(input)){
+card.style.display="block";
+}
+else{
+card.style.display="none";
+}
+
+});
+
+}
+
+/* Filter Function */
+
+function filterDoctors(){
+
+let filter =
+document.getElementById("departmentFilter").value;
+
+let cards =
+document.querySelectorAll(".card");
+
+cards.forEach(function(card){
+
+let department =
+card.getAttribute("data-department");
+
+if(filter==="all" || department===filter){
+
+card.style.display="block";
+
+}
+else{
+
+card.style.display="none";
+
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
